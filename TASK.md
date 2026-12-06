@@ -5,7 +5,7 @@
 ## 要做的事
 
 1. 自己初始化项目（构建工具、依赖、目录结构随意）。
-2. 用 [voxel-mcp](https://github.com/KaanDRoid/voxel-mcp) 生成体素建筑/场景。它不在 npm 上；本机已有构建好的副本 `/Users/jay/Projects/voxel-mcp`，直接引用即可，不要重新 clone 或重复安装。用法见 [VOXEL-MCP.md](VOXEL-MCP.md)。
+2. 用 [voxel-mcp](https://github.com/KaanDRoid/voxel-mcp) 生成体素建筑/场景。它已经作为 MCP server `voxel` 装进 magpie，直接用 MCP 工具调用，不要自己 clone 或安装。用法见 [VOXEL-MCP.md](VOXEL-MCP.md)。
 3. 用 three.js 渲染，做成第三人称可行走的静态站点。
 4. 自己决定建筑形制、布局、配色、比例和细节。规范只要求“像一组中式古建、像一个院落、能走”，没有规定必须长什么样。
 5. 自己验证：干净环境 `npm ci && npm run build` 通过；本地打开能走、能转向、撞墙不穿模；手机尺寸下能操作。

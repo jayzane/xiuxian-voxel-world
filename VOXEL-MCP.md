@@ -1,69 +1,43 @@
-# voxel-mcp 本地副本
+# voxel-mcp
 
-四个实现共用一份已经构建好的 voxel-mcp，避免各自 clone + npm ci + build。
+场景的体素建模用 [voxel-mcp](https://github.com/KaanDRoid/voxel-mcp) 完成。
 
-## 位置
+## 已经装进 magpie，直接用 MCP 工具
+
+magpie 里已经注册了一个名为 `voxel` 的 MCP server，并分发给 claude、codex、freehand、omp 四个 agent。你不需要自己 clone、安装或启动它，agent 启动时会自动拉起下面的命令：
+
+```
+node /Users/jay/Projects/voxel-mcp/dist/index.js
+```
+
+连上之后可以直接调用这些工具（共 183 个），不需要写代码去引用：
+
+| 工具 | 用途 |
+|---|---|
+| `create_model` / `list_models` / `delete_model` | 模型的生命周期 |
+| `fill_box` `fill_cylinder` `fill_pyramid` `fill_cone` `fill_sphere` `fill_torus` | 用基本体拼建筑 |
+| `set_voxels` `draw_line` `clear_region` `copy_region` `paste_region` | 逐个体素编辑 |
+| `transform_translate` `transform_rotate90` `rotate_arbitrary` `mirror_model` `scale_model` | 变换 |
+| `crop_to_content` `center_model` `align_to_ground` `hollow_model` `boolean_op` | 整理模型 |
+| `export_gltf` `export_obj` `export_ply` `export_stl` `export_qb` `export_minecraft_schematic` | 导出 |
+| `save_vox` / `load_vox` | 存成 MagicaVoxel `.vox` |
+| `render_model` | 出预览图 |
+
+完整列表用 MCP 的 `tools/list` 看（共 183 个）。
+
+## 源码仓库（只供参考）
 
 ```
 /Users/jay/Projects/voxel-mcp
 ```
 
-- 已 checkout 到固定提交 `80498bd6e7acc4d7f6e33824a96c601f96481f92`（v1.0.0）
-- 已执行 `npm ci && npm run build`
-- `dist/` 已生成，可以直接被 Node 引用
+固定在提交 `80498bd`（v1.0.0），已经 `npm ci && npm run build`。想看实现、或需要确认某个工具的参数，读这里的 `README.md` 和 `src/`。
 
-## 怎么用
-
-**方式一：直接引用（最简单）**
-
-在你的项目里用绝对路径引用构建产物：
-
-```js
-// ESM
-import { createRequire } from 'node:module';
-const require = createRequire(import.meta.url);
-const M = require('/Users/jay/Projects/voxel-mcp/dist/model.js');
-const V = require('/Users/jay/Projects/voxel-mcp/dist/vox.js');
-const { buildQuads } = require('/Users/jay/Projects/voxel-mcp/dist/formats/mesh.js');
-```
-
-**方式二：npm 本地依赖**
-
-在 `package.json` 里加：
-
-```json
-{
-  "dependencies": {
-    "magicvoxel-mcp": "file:/Users/jay/Projects/voxel-mcp"
-  }
-}
-```
-
-然后 `npm install` 会在 `node_modules/magicvoxel-mcp` 里放一份副本（会复制 `dist/`，不会联网下载）。注意：不要提交 `node_modules`。
-
-**方式三：只复制 `dist/`**
-
-如果你只想把构建产物 vendor 进仓库，复制 `/Users/jay/Projects/voxel-mcp/dist/` 到项目里即可。`dist/` 约 2.0 MB。
-
-## 常用 API
-
-```js
-const reg = new M.ModelRegistry();
-const { model: m } = reg.create(sizeX, sizeY, sizeZ);  // 体素坐标：X 右，Y 前后，Z 上
-m.palette = V.defaultPalette().slice();
-
-M.fillBox(m, x0, y0, z0, x1, y1, z1, colorIndex);
-M.fillCylinder(m, cx, cy, z0, z1, radius, colorIndex);
-M.fillPyramid(m, x0, y0, z0, x1, y1, height, colorIndex);
-
-// 合并共面后导出面数据，自己拼 glTF 或转成 three.js 几何体
-const quads = buildQuads(m, true);
-```
-
-完整工具列表见本地副本的 `README.md` 和 `src/`。
+**不要**在这个目录里改代码，也不要重新 clone。需要不同行为就在自己的项目里包一层。
 
 ## 注意
 
-- voxel-mcp 自带的 `export_gltf` 会**每个颜色一个 primitive**，颜色多时 draw call 很高。可以自己导出单材质 + 顶点色的 glTF，也可以接受多 primitive。
-- voxel-mcp 的 `temple`/`castle` 等生成器是西式形制，中式古建需要自己用 `fillBox` / `fillPyramid` 等拼。
-- 不要修改 `/Users/jay/Projects/voxel-mcp`；需要改行为就在自己项目里包一层。
+- 体素坐标：`X` 右、`Y` 前后、`Z` 上。尺寸每维 1..256。
+- `export_gltf` 会**每个颜色一个 primitive**，颜色多时 draw call 很高。可以自己导出单材质 + 顶点色的 glTF，或者接受多 primitive。
+- voxel-mcp 自带的 `temple` / `castle` 之类生成器是西式形制。中式古建用它提供的 `fill_box` / `fill_pyramid` 等基本体自己搭。
+- 本机没有装 MagicaVoxel，依赖它的原生预览/渲染工具不可用；只用建模和导出工具即可。

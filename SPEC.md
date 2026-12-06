@@ -22,7 +22,7 @@
 
 4. **技术**
    - 使用 [voxel-mcp](https://github.com/KaanDRoid/voxel-mcp) 生成体素模型或场景。
-     - 本机已经有一份构建好的副本：`/Users/jay/Projects/voxel-mcp`，用法见 [VOXEL-MCP.md](VOXEL-MCP.md)。不要重新 clone 或重复安装。
+     - 它已经作为 MCP server `voxel` 装进 magpie，四个 agent 都能直接调用，不用自己安装。用法见 [VOXEL-MCP.md](VOXEL-MCP.md)。
    - 使用 [three.js](https://threejs.org/) 渲染。
    - 纯静态站点，不需要后端服务；运行时不能依赖外部网络请求。
    - 所有资源（模型、贴图、字体等）随构建产物一起发布。
