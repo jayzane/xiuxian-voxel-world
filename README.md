@@ -9,5 +9,6 @@
 - [SPEC.md](SPEC.md) —— 交付规范与验收标准
 - [TASK.md](TASK.md) —— 发给每个实现者的任务书
 - [DEPLOY.md](DEPLOY.md) —— 部署到游戏柜的流程
+- [VOXEL-MCP.md](VOXEL-MCP.md) —— 本机预构建的 voxel-mcp 副本与用法
 
 实现细节、目录结构、配色、建模方式都由实现者自行决定，仓库不提供代码骨架。
