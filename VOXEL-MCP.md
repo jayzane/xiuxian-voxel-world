@@ -7,8 +7,11 @@
 magpie 里已经注册了一个名为 `voxel` 的 MCP server，并分发给 claude、codex、freehand、omp 四个 agent。你不需要自己 clone、安装或启动它，agent 启动时会自动拉起下面的命令：
 
 ```
-node /Users/jay/Projects/voxel-mcp/dist/index.js
+command: node
+args:    ["/Users/jay/Projects/voxel-mcp/dist/index.js"]
 ```
+
+注意 `command` 只能写可执行文件名，脚本路径要放在 `args` 里；把 `node /path/...` 整串写进 `command` 会报 `MCP startup failed: No such file or directory (os error 2)`。
 
 连上之后可以直接调用这些工具（共 183 个），不需要写代码去引用：
 
